@@ -185,7 +185,7 @@ class WikidataController < ApplicationController
       qid = "Q#{qid}" unless qid.start_with?('Q')
       next unless qid.match?(/\AQ\d+\z/)
 
-      results = JSONModel::HTTP.get_json('/search', {
+      results = JSONModel::HTTP.get_json("/repositories/#{session[:repo_id]}/search", {
         'q' => "authority_id:#{qid}",
         'type[]' => agent_types,
         'page' => 1
