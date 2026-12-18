@@ -1,0 +1,181 @@
+{
+  "head": {
+    "vars": [
+      "propertyName",
+      "value"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "value": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1934-07-04T00:00:00Z"
+        },
+        "propertyName": {
+          "type": "literal",
+          "value": "dateOfDeath"
+        }
+      },
+      {
+        "value": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1867-11-07T00:00:00Z"
+        },
+        "propertyName": {
+          "type": "literal",
+          "value": "dateOfBirth"
+        }
+      },
+      {
+        "value": {
+          "xml:lang": "en",
+          "type": "literal",
+          "value": "Curie"
+        },
+        "propertyName": {
+          "type": "literal",
+          "value": "familyName"
+        }
+      },
+      {
+        "value": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "11"
+        },
+        "propertyName": {
+          "type": "literal",
+          "value": "dateOfDeathPrecision"
+        }
+      },
+      {
+        "value": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "11"
+        },
+        "propertyName": {
+          "type": "literal",
+          "value": "dateOfBirthPrecision"
+        }
+      },
+      {
+        "value": {
+          "xml:lang": "en",
+          "type": "literal",
+          "value": "Marie"
+        },
+        "propertyName": {
+          "type": "literal",
+          "value": "givenName"
+        }
+      },
+      {
+        "value": {
+          "xml:lang": "mul",
+          "type": "literal",
+          "value": "Marie"
+        },
+        "propertyName": {
+          "type": "literal",
+          "value": "givenName"
+        }
+      },
+      {
+        "value": {
+          "type": "literal",
+          "value": "Q7186"
+        },
+        "propertyName": {
+          "type": "literal",
+          "value": "qNumber"
+        }
+      },
+      {
+        "value": {
+          "type": "literal",
+          "value": "n80155913"
+        },
+        "propertyName": {
+          "type": "literal",
+          "value": "libraryOfCongressAuthorityId"
+        }
+      },
+      {
+        "value": {
+          "type": "literal",
+          "value": "w6bh3fxq"
+        },
+        "propertyName": {
+          "type": "literal",
+          "value": "snacArkId"
+        }
+      },
+      {
+        "value": {
+          "xml:lang": "en",
+          "type": "literal",
+          "value": "Polish-born French physicist and chemist (1867–1934)"
+        },
+        "propertyName": {
+          "type": "literal",
+          "value": "description"
+        }
+      },
+      {
+        "value": {
+          "type": "literal",
+          "value": "Q5"
+        },
+        "propertyName": {
+          "type": "literal",
+          "value": "instanceQid"
+        }
+      },
+      {
+        "value": {
+          "type": "literal",
+          "value": "76353174"
+        },
+        "propertyName": {
+          "type": "literal",
+          "value": "viafClusterId"
+        }
+      },
+      {
+        "value": {
+          "type": "literal",
+          "value": "true"
+        },
+        "propertyName": {
+          "type": "literal",
+          "value": "isHuman"
+        }
+      },
+      {
+        "value": {
+          "type": "literal",
+          "value": "https://en.wikipedia.org/wiki/Marie_Curie"
+        },
+        "propertyName": {
+          "type": "literal",
+          "value": "wikipediaUrl"
+        }
+      },
+      {
+        "value": {
+          "xml:lang": "en",
+          "type": "literal",
+          "value": "human"
+        },
+        "propertyName": {
+          "type": "literal",
+          "value": "instanceOf"
+        }
+      }
+    ]
+  }
+}

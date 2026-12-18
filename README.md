@@ -81,6 +81,18 @@ To run with a visible browser (non-headless):
 HEADLESS= bundle exec cucumber
 ```
 
+CI runs the suite against the ArchivesSpace Docker images, with the plugin's Wikidata requests served by WireMock from recorded responses instead of the live service. To run that stack locally (staff interface on `http://localhost:8080`):
+
+```bash
+docker compose -f e2e/aspace/docker-compose.yml up -d
+```
+
+The plugin reads the SPARQL endpoint from `WIKIDATA_QUERY_BASE_URL` (default `https://query.wikidata.org`). After changing the SPARQL query or adding an entity to the suite, re-record the responses from the plugin root:
+
+```bash
+ruby e2e/wiremock/record.rb Q42 Q937 Q7186
+```
+
 ## Workarounds
 
 ### Direct JSON agent creation instead of MARCXML import

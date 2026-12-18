@@ -34,6 +34,7 @@ jobs:
         run: docker compose -f e2e/aspace/docker-compose.yml up -d
       - uses: ruby/setup-ruby@v1
         with:
+          ruby-version: '3.3'
           working-directory: e2e
           bundler-cache: true
       - name: Wait for the staff interface
@@ -47,7 +48,7 @@ jobs:
         working-directory: e2e
         run: bundle exec cucumber
       - if: failure()
-        run: docker compose -f e2e/aspace/docker-compose.yml logs --tail 300 app
+        run: docker compose -f e2e/aspace/docker-compose.yml logs --tail 300 app wiremock
       - if: failure()
         uses: actions/upload-artifact@v7
         with:
