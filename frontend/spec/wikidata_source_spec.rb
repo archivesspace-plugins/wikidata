@@ -1,4 +1,5 @@
 require_relative 'spec_helper'
+require 'ripper'
 
 # Imported records are attributed to Wikidata via the 'wikidata' name_source
 # enum value (seeded by migrations/001_add_wikidata_name_source.rb), rather than
@@ -72,15 +73,15 @@ class WikidataSourceTest < Minitest::Test
   def test_wikidata_migration_file_is_valid_ruby
     path = File.expand_path('../../../migrations/001_add_wikidata_name_source.rb', __FILE__)
     assert File.exist?(path), 'Migration file should exist'
-    # Parses without raising (Ruby 2.6 compatible syntax check).
-    assert RubyVM::InstructionSequence.compile(File.read(path))
+    # Ripper returns nil on a syntax error; it exists on MRI and JRuby, unlike RubyVM.
+    refute_nil Ripper.sexp(File.read(path))
   end
 
   def test_viaf_migration_file_is_valid_ruby_and_adds_viaf
     path = File.expand_path('../../../migrations/002_add_viaf_name_source.rb', __FILE__)
     assert File.exist?(path), 'VIAF migration file should exist'
     src = File.read(path)
-    assert RubyVM::InstructionSequence.compile(src)
+    refute_nil Ripper.sexp(src)
     assert_match(/value\s*=\s*"viaf"/, src, 'Migration seeds the viaf value')
     assert_match(/name_source/, src, 'Migration targets the name_source enumeration')
   end

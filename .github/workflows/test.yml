@@ -9,11 +9,48 @@ jobs:
   unit:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        ruby: ['3.3', 'jruby-9.4']
     steps:
       - uses: actions/checkout@v7
       - uses: ruby/setup-ruby@v1
         with:
-          ruby-version: '3.3'
+          ruby-version: ${{ matrix.ruby }}
       - name: Run unit specs
         working-directory: frontend/spec
         run: ruby -e 'Dir["./*_spec.rb"].sort.each { |f| require f }'
+
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      ASPACE_VERSION: 4.2.1
+      STAFF_URL: http://localhost:8080
+    steps:
+      - uses: actions/checkout@v7
+      - name: Start ArchivesSpace ${{ env.ASPACE_VERSION }} with the plugin
+        run: docker compose -f e2e/aspace/docker-compose.yml up -d
+      - uses: ruby/setup-ruby@v1
+        with:
+          working-directory: e2e
+          bundler-cache: true
+      - name: Wait for the staff interface
+        run: |
+          for _ in $(seq 180); do
+            [ "$(curl -s -o /dev/null -w '%{http_code}' "$STAFF_URL")" = 200 ] && exit 0
+            sleep 5
+          done
+          exit 1
+      - name: Run e2e suite
+        working-directory: e2e
+        run: bundle exec cucumber
+      - if: failure()
+        run: docker compose -f e2e/aspace/docker-compose.yml logs --tail 300 app
+      - if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: e2e-screenshots
+          path: /tmp/screenshots
+          if-no-files-found: ignore

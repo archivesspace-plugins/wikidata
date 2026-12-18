@@ -1,0 +1,44 @@
+# ArchivesSpace with the plugin for the e2e suite: staff interface on http://localhost:8080 (admin / admin)
+name: wikidata_e2e
+
+services:
+  db:
+    image: mysql:8.0
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci --log_bin_trust_function_creators=1
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: archivesspace
+      MYSQL_USER: as
+      MYSQL_PASSWORD: as123
+    healthcheck:
+      test: mysql -h127.0.0.1 -uas -pas123 -e 'select 1' archivesspace
+      interval: 5s
+      retries: 60
+
+  solr:
+    image: archivesspace/solr:${ASPACE_VERSION:-4.2.1}
+    platform: linux/amd64
+    command: solr-create -c archivesspace -d archivesspace
+
+  app:
+    image: archivesspace/archivesspace:${ASPACE_VERSION:-4.2.1}
+    platform: linux/amd64
+    depends_on:
+      db:
+        condition: service_healthy
+      solr:
+        condition: service_started
+    ports:
+      - "8080:8080"
+    volumes:
+      - ../..:/archivesspace/plugins/wikidata:ro
+      - ./config.rb:/archivesspace/config/config.rb:ro
+    environment:
+      APPCONFIG_DB_URL: "jdbc:mysql://db:3306/archivesspace?useUnicode=true&characterEncoding=UTF-8&user=as&password=as123&useSSL=false&allowPublicKeyRetrieval=true"
+      APPCONFIG_SOLR_URL: http://solr:8983/solr/archivesspace
+      ASPACE_DB_MIGRATE: "true"
+      APPCONFIG_FRONTEND_COOKIE_SECRET: secret
+      APPCONFIG_PUBLIC_COOKIE_SECRET: secret
+      APPCONFIG_PUBLIC_USER_SECRET: secret
+      APPCONFIG_SEARCH_USER_SECRET: secret
+      APPCONFIG_STAFF_USER_SECRET: secret
