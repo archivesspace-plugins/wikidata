@@ -47,6 +47,12 @@ jobs:
       - name: Run e2e suite
         working-directory: e2e
         run: bundle exec cucumber
+      - name: Check every Wikidata request was served by WireMock
+        run: |
+          served=$(curl -s http://localhost:8888/__admin/requests | jq '.requests | length')
+          unmatched=$(curl -s http://localhost:8888/__admin/requests/unmatched | jq '.requests | length')
+          echo "served: $served, unmatched: $unmatched"
+          [ "$served" -gt 0 ] && [ "$unmatched" -eq 0 ]
       - if: failure()
         run: docker compose -f e2e/aspace/docker-compose.yml logs --tail 300 app wiremock
       - if: failure()
