@@ -43,12 +43,14 @@ required for source attribution and run automatically — no manual step needed.
 
 ### Unit tests
 
-Unit tests run with Minitest and do not require a running ArchivesSpace instance. From the plugin root:
+Unit tests run with Minitest and do not require a running ArchivesSpace instance. CI runs them on JRuby 9.4, the runtime ArchivesSpace runs plugins on; any Ruby 3.x works too. To run them all in one process, so a failure in any file fails the run, from the plugin root:
 
 ```bash
 cd frontend/spec
-for f in *_spec.rb; do ruby "$f"; done
+ruby -e 'Dir["./*_spec.rb"].sort.each { |f| require f }'
 ```
+
+To match CI, use JRuby 9.4 (e.g. `rbenv install jruby-9.4.9.0` or `rvm install jruby-9.4`), or run the same command with the JRuby jar of an ArchivesSpace checkout: `java -jar /path/to/archivesspace/build/jruby-complete-*.jar -e '...'`.
 
 Or run a single spec file:
 
