@@ -1,4 +1,4 @@
-# ArchivesSpace with the plugin for the e2e suite: staff interface on http://localhost:8080 (admin / admin)
+# ArchivesSpace with the plugin for the e2e suite: staff interface on http://localhost:8080, backend on 8089 (admin / admin)
 name: wikidata_e2e
 
 services:
@@ -44,6 +44,7 @@ services:
         condition: service_healthy
     ports:
       - "8080:8080"
+      - "8089:8089"
     volumes:
       - ../..:/archivesspace/plugins/wikidata:ro
       - ./config.rb:/archivesspace/config/config.rb:ro

@@ -24,6 +24,7 @@ jobs:
     env:
       ASPACE_VERSION: 4.2.1
       STAFF_URL: http://localhost:8080
+      BACKEND_URL: http://localhost:8089
     steps:
       - uses: actions/checkout@v7
       - name: Start ArchivesSpace ${{ env.ASPACE_VERSION }} with the plugin

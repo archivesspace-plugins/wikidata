@@ -71,10 +71,10 @@ bundle install
 bundle exec cucumber
 ```
 
-By default, tests connect to `http://localhost:3000`. Override with:
+By default, tests connect to the staff interface on `http://localhost:3000` and the backend on `http://localhost:4567`. Before the scenarios run, the suite creates a repository through the backend if none exists, since imports run in the selected repository. Override the URLs with:
 
 ```bash
-STAFF_URL=http://localhost:8080 bundle exec cucumber
+STAFF_URL=http://localhost:8080 BACKEND_URL=http://localhost:8089 bundle exec cucumber
 ```
 
 To run with a visible browser (non-headless):
