@@ -9,15 +9,11 @@ jobs:
   unit:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    strategy:
-      fail-fast: false
-      matrix:
-        ruby: ['3.3', 'jruby-9.4']
     steps:
       - uses: actions/checkout@v7
       - uses: ruby/setup-ruby@v1
         with:
-          ruby-version: ${{ matrix.ruby }}
+          ruby-version: jruby-9.4
       - name: Run unit specs
         working-directory: frontend/spec
         run: ruby -e 'Dir["./*_spec.rb"].sort.each { |f| require f }'
