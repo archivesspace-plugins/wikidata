@@ -43,12 +43,14 @@ required for source attribution and run automatically — no manual step needed.
 
 ### Unit tests
 
-Unit tests run with Minitest and do not require a running ArchivesSpace instance. From the plugin root:
+Unit tests run with Minitest and do not require a running ArchivesSpace instance. CI runs them on JRuby 9.4, the runtime ArchivesSpace runs plugins on; any Ruby 3.x works too. To run them all in one process, so a failure in any file fails the run, from the plugin root:
 
 ```bash
 cd frontend/spec
-for f in *_spec.rb; do ruby "$f"; done
+ruby -e 'Dir["./*_spec.rb"].sort.each { |f| require f }'
 ```
+
+To match CI, use JRuby 9.4 (e.g. `rbenv install jruby-9.4.9.0` or `rvm install jruby-9.4`), or run the same command with the JRuby jar of an ArchivesSpace checkout: `java -jar /path/to/archivesspace/build/jruby-complete-*.jar -e '...'`.
 
 Or run a single spec file:
 
@@ -69,16 +71,28 @@ bundle install
 bundle exec cucumber
 ```
 
-By default, tests connect to `http://localhost:3000`. Override with:
+By default, tests connect to the staff interface on `http://localhost:3000` and the backend on `http://localhost:4567`. Before the scenarios run, the suite creates a repository through the backend if none exists, since imports run in the selected repository. Override the URLs with:
 
 ```bash
-STAFF_URL=http://localhost:8080 bundle exec cucumber
+STAFF_URL=http://localhost:8080 BACKEND_URL=http://localhost:8089 bundle exec cucumber
 ```
 
 To run with a visible browser (non-headless):
 
 ```bash
 HEADLESS= bundle exec cucumber
+```
+
+CI runs the suite against the ArchivesSpace Docker images, with the plugin's Wikidata requests served by WireMock from recorded responses instead of the live service. To run that stack locally (staff interface on `http://localhost:8080`):
+
+```bash
+docker compose -f e2e/aspace/docker-compose.yml up -d
+```
+
+The plugin reads the SPARQL endpoint from `WIKIDATA_QUERY_BASE_URL` (default `https://query.wikidata.org`). After changing the SPARQL query or adding an entity to the suite, re-record the responses from the plugin root:
+
+```bash
+ruby e2e/wiremock/record.rb Q42 Q937 Q7186
 ```
 
 ## Workarounds

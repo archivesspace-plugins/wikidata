@@ -1,5 +1,8 @@
 # frozen_string_literal: true
 
+require 'json'
+require 'net/http'
+
 def login_admin
   visit "#{STAFF_URL}/logout"
 
@@ -32,5 +35,19 @@ def wait_for_ajax
       sleep 3
       retry
     end
+  end
+end
+
+def ensure_repository
+  backend = URI(BACKEND_URL)
+  Net::HTTP.start(backend.host, backend.port) do |http|
+    login = http.post("/users/admin/login?password=admin", '')
+    raise "Backend login on #{BACKEND_URL} failed: #{login.code}" unless login.code == '200'
+
+    headers = { 'X-ArchivesSpace-Session' => JSON.parse(login.body)['session'], 'Content-Type' => 'application/json' }
+    next unless JSON.parse(http.get('/repositories', headers).body).empty?
+
+    created = http.post('/repositories', { repo_code: 'wikidata_e2e', name: 'Wikidata e2e' }.to_json, headers)
+    raise "Creating the test repository failed: #{created.code} #{created.body}" unless created.code == '200'
   end
 end

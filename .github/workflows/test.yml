@@ -1,0 +1,60 @@
+name: Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: jruby-9.4
+      - name: Run unit specs
+        working-directory: frontend/spec
+        run: ruby -e 'Dir["./*_spec.rb"].sort.each { |f| require f }'
+
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      ASPACE_VERSION: 4.2.1
+      STAFF_URL: http://localhost:8080
+      BACKEND_URL: http://localhost:8089
+    steps:
+      - uses: actions/checkout@v7
+      - name: Start ArchivesSpace ${{ env.ASPACE_VERSION }} with the plugin
+        run: docker compose -f e2e/aspace/docker-compose.yml up -d
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+          working-directory: e2e
+          bundler-cache: true
+      - name: Wait for the staff interface
+        run: |
+          for _ in $(seq 180); do
+            [ "$(curl -s -o /dev/null -w '%{http_code}' "$STAFF_URL")" = 200 ] && exit 0
+            sleep 5
+          done
+          exit 1
+      - name: Run e2e suite
+        working-directory: e2e
+        run: bundle exec cucumber
+      - name: Check every Wikidata request was served by WireMock
+        run: |
+          served=$(curl -s http://localhost:8888/__admin/requests | jq '.requests | length')
+          unmatched=$(curl -s http://localhost:8888/__admin/requests/unmatched | jq '.requests | length')
+          echo "served: $served, unmatched: $unmatched"
+          [ "$served" -gt 0 ] && [ "$unmatched" -eq 0 ]
+      - if: failure()
+        run: docker compose -f e2e/aspace/docker-compose.yml logs --tail 300 app wiremock
+      - if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: e2e-screenshots
+          path: /tmp/screenshots
+          if-no-files-found: ignore

@@ -5,6 +5,7 @@ require 'selenium-webdriver'
 require 'capybara-screenshot/cucumber'
 
 STAFF_URL = ENV.fetch('STAFF_URL', 'http://localhost:3000')
+BACKEND_URL = ENV.fetch('BACKEND_URL', 'http://localhost:4567')
 
 HEADLESS = ENV.fetch('HEADLESS', '--headless')
 
@@ -35,6 +36,9 @@ BeforeAll do
   rescue Errno::ECONNREFUSED, Errno::ECONNRESET
     raise "\nNo server found running on #{STAFF_URL}.\n\n"
   end
+
+  # The import runs in the selected repository, and the staff interface selects one at login only if one exists
+  ensure_repository
 end
 
 Capybara.save_path = SCREENSHOTS_PATH

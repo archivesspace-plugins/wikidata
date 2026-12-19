@@ -9,7 +9,7 @@ require 'asutils'
 
 class WikidataSearcher
 
-  SPARQL_ENDPOINT = 'https://query.wikidata.org/sparql'
+  SPARQL_ENDPOINT = "#{(ENV['WIKIDATA_QUERY_BASE_URL']&.chomp('/')) || 'https://query.wikidata.org'}/sparql"
   # Required by Wikidata: https://meta.wikimedia.org/wiki/User-Agent_policy
   USER_AGENT = 'ArchivesSpace-Wikidata-Plugin/1.0 (https://github.com/archivesspace-plugins/wikidata)'
 

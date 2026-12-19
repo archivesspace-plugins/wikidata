@@ -1,0 +1,1 @@
+AppConfig[:plugins] = ['local', 'wikidata']

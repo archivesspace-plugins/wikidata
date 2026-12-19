@@ -1,0 +1,19 @@
+{
+  "name": "Wikidata SPARQL - Q42",
+  "request": {
+    "method": "GET",
+    "urlPath": "/sparql",
+    "queryParameters": {
+      "query": {
+        "matches": "(?s).*wd:Q42\\b.*"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/sparql-results+json; charset=utf-8"
+    },
+    "bodyFileName": "sparql-q42.json"
+  }
+}

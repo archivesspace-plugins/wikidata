@@ -1,0 +1,213 @@
+{
+  "head": {
+    "vars": [
+      "propertyName",
+      "value"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "value": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1879-03-14T00:00:00Z"
+        },
+        "propertyName": {
+          "type": "literal",
+          "value": "dateOfBirth"
+        }
+      },
+      {
+        "value": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "11"
+        },
+        "propertyName": {
+          "type": "literal",
+          "value": "dateOfBirthPrecision"
+        }
+      },
+      {
+        "value": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1955-04-18T00:00:00Z"
+        },
+        "propertyName": {
+          "type": "literal",
+          "value": "dateOfDeath"
+        }
+      },
+      {
+        "value": {
+          "xml:lang": "en",
+          "type": "literal",
+          "value": "Albert"
+        },
+        "propertyName": {
+          "type": "literal",
+          "value": "givenName"
+        }
+      },
+      {
+        "value": {
+          "xml:lang": "mul",
+          "type": "literal",
+          "value": "Albert"
+        },
+        "propertyName": {
+          "type": "literal",
+          "value": "givenName"
+        }
+      },
+      {
+        "value": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "11"
+        },
+        "propertyName": {
+          "type": "literal",
+          "value": "dateOfDeathPrecision"
+        }
+      },
+      {
+        "value": {
+          "type": "literal",
+          "value": "Q937"
+        },
+        "propertyName": {
+          "type": "literal",
+          "value": "qNumber"
+        }
+      },
+      {
+        "value": {
+          "xml:lang": "en",
+          "type": "literal",
+          "value": "Albert Einstein"
+        },
+        "propertyName": {
+          "type": "literal",
+          "value": "label"
+        }
+      },
+      {
+        "value": {
+          "type": "literal",
+          "value": "75121530"
+        },
+        "propertyName": {
+          "type": "literal",
+          "value": "viafClusterId"
+        }
+      },
+      {
+        "value": {
+          "type": "literal",
+          "value": "w69k499r"
+        },
+        "propertyName": {
+          "type": "literal",
+          "value": "snacArkId"
+        }
+      },
+      {
+        "value": {
+          "type": "literal",
+          "value": "w63c6p77"
+        },
+        "propertyName": {
+          "type": "literal",
+          "value": "snacArkId"
+        }
+      },
+      {
+        "value": {
+          "xml:lang": "en",
+          "type": "literal",
+          "value": "German-born theoretical physicist (1879–1955)"
+        },
+        "propertyName": {
+          "type": "literal",
+          "value": "description"
+        }
+      },
+      {
+        "value": {
+          "type": "literal",
+          "value": "true"
+        },
+        "propertyName": {
+          "type": "literal",
+          "value": "isHuman"
+        }
+      },
+      {
+        "value": {
+          "type": "literal",
+          "value": "n79022889"
+        },
+        "propertyName": {
+          "type": "literal",
+          "value": "libraryOfCongressAuthorityId"
+        }
+      },
+      {
+        "value": {
+          "type": "literal",
+          "value": "Q5"
+        },
+        "propertyName": {
+          "type": "literal",
+          "value": "instanceQid"
+        }
+      },
+      {
+        "value": {
+          "type": "literal",
+          "value": "https://en.wikipedia.org/wiki/Albert_Einstein"
+        },
+        "propertyName": {
+          "type": "literal",
+          "value": "wikipediaUrl"
+        }
+      },
+      {
+        "value": {
+          "xml:lang": "en",
+          "type": "literal",
+          "value": "Einstein"
+        },
+        "propertyName": {
+          "type": "literal",
+          "value": "familyName"
+        }
+      },
+      {
+        "value": {
+          "xml:lang": "mul",
+          "type": "literal",
+          "value": "Einstein"
+        },
+        "propertyName": {
+          "type": "literal",
+          "value": "familyName"
+        }
+      },
+      {
+        "value": {
+          "xml:lang": "en",
+          "type": "literal",
+          "value": "human"
+        },
+        "propertyName": {
+          "type": "literal",
+          "value": "instanceOf"
+        }
+      }
+    ]
+  }
+}

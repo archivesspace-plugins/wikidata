@@ -1,0 +1,19 @@
+{
+  "name": "Wikidata SPARQL - Q937",
+  "request": {
+    "method": "GET",
+    "urlPath": "/sparql",
+    "queryParameters": {
+      "query": {
+        "matches": "(?s).*wd:Q937\\b.*"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/sparql-results+json; charset=utf-8"
+    },
+    "bodyFileName": "sparql-q937.json"
+  }
+}

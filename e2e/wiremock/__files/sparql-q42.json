@@ -1,0 +1,213 @@
+{
+  "head": {
+    "vars": [
+      "propertyName",
+      "value"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "value": {
+          "type": "literal",
+          "value": "David Agnew"
+        },
+        "propertyName": {
+          "type": "literal",
+          "value": "pseudonym"
+        }
+      },
+      {
+        "value": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1952-03-11T00:00:00Z"
+        },
+        "propertyName": {
+          "type": "literal",
+          "value": "dateOfBirth"
+        }
+      },
+      {
+        "value": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "2001-05-11T00:00:00Z"
+        },
+        "propertyName": {
+          "type": "literal",
+          "value": "dateOfDeath"
+        }
+      },
+      {
+        "value": {
+          "type": "literal",
+          "value": "Q42"
+        },
+        "propertyName": {
+          "type": "literal",
+          "value": "qNumber"
+        }
+      },
+      {
+        "value": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "11"
+        },
+        "propertyName": {
+          "type": "literal",
+          "value": "dateOfDeathPrecision"
+        }
+      },
+      {
+        "value": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "11"
+        },
+        "propertyName": {
+          "type": "literal",
+          "value": "dateOfBirthPrecision"
+        }
+      },
+      {
+        "value": {
+          "type": "literal",
+          "value": "true"
+        },
+        "propertyName": {
+          "type": "literal",
+          "value": "isHuman"
+        }
+      },
+      {
+        "value": {
+          "type": "literal",
+          "value": "n80076765"
+        },
+        "propertyName": {
+          "type": "literal",
+          "value": "libraryOfCongressAuthorityId"
+        }
+      },
+      {
+        "value": {
+          "type": "literal",
+          "value": "113230702"
+        },
+        "propertyName": {
+          "type": "literal",
+          "value": "viafClusterId"
+        }
+      },
+      {
+        "value": {
+          "type": "literal",
+          "value": "w65h7md1"
+        },
+        "propertyName": {
+          "type": "literal",
+          "value": "snacArkId"
+        }
+      },
+      {
+        "value": {
+          "type": "literal",
+          "value": "Q5"
+        },
+        "propertyName": {
+          "type": "literal",
+          "value": "instanceQid"
+        }
+      },
+      {
+        "value": {
+          "xml:lang": "en",
+          "type": "literal",
+          "value": "Adams"
+        },
+        "propertyName": {
+          "type": "literal",
+          "value": "familyName"
+        }
+      },
+      {
+        "value": {
+          "xml:lang": "mul",
+          "type": "literal",
+          "value": "Adams"
+        },
+        "propertyName": {
+          "type": "literal",
+          "value": "familyName"
+        }
+      },
+      {
+        "value": {
+          "xml:lang": "en",
+          "type": "literal",
+          "value": "British science fiction writer and humorist (1952–2001)"
+        },
+        "propertyName": {
+          "type": "literal",
+          "value": "description"
+        }
+      },
+      {
+        "value": {
+          "xml:lang": "en",
+          "type": "literal",
+          "value": "Douglas"
+        },
+        "propertyName": {
+          "type": "literal",
+          "value": "givenName"
+        }
+      },
+      {
+        "value": {
+          "xml:lang": "mul",
+          "type": "literal",
+          "value": "Douglas"
+        },
+        "propertyName": {
+          "type": "literal",
+          "value": "givenName"
+        }
+      },
+      {
+        "value": {
+          "xml:lang": "mul",
+          "type": "literal",
+          "value": "Noël"
+        },
+        "propertyName": {
+          "type": "literal",
+          "value": "givenName"
+        }
+      },
+      {
+        "value": {
+          "xml:lang": "en",
+          "type": "literal",
+          "value": "human"
+        },
+        "propertyName": {
+          "type": "literal",
+          "value": "instanceOf"
+        }
+      },
+      {
+        "value": {
+          "type": "literal",
+          "value": "https://en.wikipedia.org/wiki/Douglas_Adams"
+        },
+        "propertyName": {
+          "type": "literal",
+          "value": "wikipediaUrl"
+        }
+      }
+    ]
+  }
+}
